@@ -11,11 +11,11 @@ Node 24 LTS, React 19, NestJS.js 11, React Router, PostgreSQL 17 + pgvector, Pyt
 
 ## Structure
 
-apps/api (NestJS), apps/web(React, React Router), services/ai-service(FastAPI), deploy/helm
+apps/web (front: React, React Router), apps/api (back: NestJS), apps/db (docker-compose, SQL migrations, pg query helper), apps/utils (shared framework-free types/helpers), services/ai-service (FastAPI, later), deploy/helm (later)
 
 ## Code style
 
-TypeScript strict, no `any`. DTOs validated with class-validator (Zod). SQL only parametrized queries no ORM.
+TypeScript strict, no `any`. DTOs validated with class-validator + class-transformer (no Zod). SQL only parametrized queries no ORM.
 
 ## Git workflow
 
