@@ -1,13 +1,58 @@
 ## Objective (what and why, in 3-5 lines; who uses it)
-
-
+Build an ask question about my documents project. The project is called knowledge-hub. The interface is simple a section to upload files an then later chat with them getting asnwers and cite where the information come from. 
 
 ## Acceptance criteria (bullets a tests could check)
+- I can login
+- I can Sing upload
+- I can upload a file 
+- I can see a list of files
+- I can delete one file.
+- Files storaged locally no services like S3
 
 ## Out of scope
+- No AI yet
+- No docker
+- No kubernets
 
 ## Design notes (data model, endpoints, trade-offs you already decided)
+Data:
+- User  
+  - id uuid 
+  - name  
+  - email
+  - nickname
+- Document
+  - id uuid 
+  - reference 
+  - owner (user)
+  - shared
+- Session 
+ - user
+ - status
+
+Endpoints
+GET: user/login
+POST/QUERY: user/signup
+POST: file/upload
+DELETE: file/:id
+GET: file/:user/all    (this will be changed in the futuere)
+
+trade-offs
+there is poor security so users can see other users files this will be changed latter.
+There is no strick files mantainance nor security
 
 ## Risks / human gates (auth, data access, cost, security)
+Data can be accessed just with an active session the endpoint allow it at this point.
+Auth can be brute forced no externar libraries nor JWT  
+
 
 ## Test plan
+E2E testing for a simple flow: Sing up > Login > Upload 2 files > remove 1 file > list files > log out.
+Supertest for the enpoints using mock data.
+Unit and Component API test with jest 
+Component UI testing with RTL  
+
+
+
+
+
