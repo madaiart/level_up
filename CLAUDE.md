@@ -12,12 +12,14 @@ Node 24 LTS, pnpm workspaces, TypeScript (strict), NestJS 11, React 19 + React R
 - test: `pnpm test`
 - lint: `pnpm run lint`
 - api e2e: `pnpm run test:e2e` (needs the test DB)
-- db up: `docker compose -f apps/db/docker-compose.yml up -d`
+- stack up (postgres + migrate + api): `pnpm run stack:up` → `docker compose up -d --build --wait`
+- db only (API run locally): `pnpm run db:up` → `docker compose up -d --wait postgres`
+- Compose only, never plain `docker run`
 - migrate: `pnpm --filter @knowledge-hub/db migrate` (after phase 4)
 
 ## Structure
 
-apps/web (front: React, React Router), apps/api (back: NestJS), apps/db (docker-compose, SQL migrations, pg query helper), apps/utils (shared framework-free types/helpers), services/ai-service (FastAPI, later), deploy/helm (later)
+apps/web (front: React, React Router), apps/api (back: NestJS), apps/db (Postgres init scripts, SQL migrations, pg query helper), root docker-compose.yml (postgres + migrate + api), apps/utils (shared framework-free types/helpers), services/ai-service (FastAPI, later), deploy/helm (later)
 
 ## Code style
 
