@@ -24,6 +24,7 @@ apps/web (front: React, React Router), apps/api (back: NestJS), apps/db (Postgre
 ## Code style
 
 TypeScript strict, no `any`. DTOs validated with class-validator + class-transformer (no Zod). SQL only through parameterized queries (`$1`, `$2`, …), no ORM.
+No add comments or explanation comments unless it is strictly necessary
 
 ## Git workflow
 

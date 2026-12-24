@@ -24,6 +24,10 @@ v0 covers only accounts and file management (upload, list, delete); the chat com
 ### Structure
 pnpm workspace (`apps/*`), every package lives under `apps/`:
 
+### Config enforcements
+Write eslint rules to avoid comments in the code.
+When the comment is a must there should be a scape command to add the required comment
+
 | Package | Path | Role | Depends on |
 |---|---|---|---|
 | `@knowledge-hub/web` | `apps/web` | Front: React 19 + React Router (Vite) | `utils` |
@@ -197,7 +201,7 @@ A root `.dockerignore` excludes `node_modules`, `dist`, `storage`, `.env*` and `
 - **API E2E (Supertest against a real test DB, `pnpm run test:e2e`)**
   - Flow 1: sign up → log in → upload 2 files → delete 1 file → list files (1 left) → log out → `/files` returns 401
   - Flow 2: second user signs up → logs in → lists files (empty)
-  - Rejections: wrong file type, oversized file, deleting another user's file → 404
+  - Rejections: wrong file type, oversizaaed file, deleting another user's file → 404
 - **API unit/component (Jest)**: password hashing, `SessionGuard`, DTO validation, services with mocked repository
 - **Compose smoke check**: `stack:up` succeeds, `migrate` exits 0, `GET http://localhost:3000/health` returns 200, an uploaded file is still listed after `docker compose restart api`
 - **db (Jest, real test DB)**: migration runner applies in order and skips already-applied files; `0001_init.sql` creates `users`, `sessions`, `documents` with their constraints (unique email case-insensitive, session status check, cascade on user delete); `vector` extension is present; `query()` helper
