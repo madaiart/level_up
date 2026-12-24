@@ -1,5 +1,6 @@
 // @ts-check
 import tseslint from 'typescript-eslint';
+import local from './eslint-rules/no-comments.js';
 
 export default tseslint.config(
   {
@@ -7,11 +8,12 @@ export default tseslint.config(
   },
   ...tseslint.configs.recommendedTypeChecked,
   {
+    plugins: { local },
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
     languageOptions: {
       parserOptions: {
-        // Each file is linted with the nearest tsconfig.json, so types match the package.
         projectService: {
-          allowDefaultProject: ['*.js', 'apps/*/*.cjs', 'apps/api/test/*.cjs'],
+          allowDefaultProject: ['*.js', 'eslint-rules/*.js', 'apps/*/*.cjs', 'apps/api/test/*.cjs'],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -19,10 +21,10 @@ export default tseslint.config(
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
+      'local/no-comments': 'error',
     },
   },
   {
-    // Plain JS config files: lint them, but without type information.
     files: ['**/*.js', '**/*.cjs'],
     ...tseslint.configs.disableTypeChecked,
   },

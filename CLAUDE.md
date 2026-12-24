@@ -24,7 +24,16 @@ apps/web (front: React, React Router), apps/api (back: NestJS), apps/db (Postgre
 ## Code style
 
 TypeScript strict, no `any`. DTOs validated with class-validator + class-transformer (no Zod). SQL only through parameterized queries (`$1`, `$2`, …), no ORM.
-No add comments or explanation comments unless it is strictly necessary
+No comments (lint rule `local/no-comments`); if one is strictly necessary, prefix it with `keep:`
+
+## Testing workflow
+
+Tests come from the spec, not from the code, and the implementer never writes them.
+
+1. Tests first: at the start of each phase, delegate to the `spec-test-writer` agent (`.claude/agents/spec-test-writer.md`) with the phase name. It writes failing tests from `docs/spec-v0.md` only.
+2. Stop for human review of the tests and of the agent's contract and open questions.
+3. Implement until the tests pass. The implementing agent must not create, edit or delete test files (`*.spec.ts`, `*.spec.tsx`, `*.e2e-spec.ts`, `*.test.js`, `apps/api/test/**`). A `PreToolUse` hook (`.claude/hooks/guard-tests.js`) denies those writes outside `spec-test-writer`; when it fires, delegate to that agent instead of retrying.
+4. If a test looks wrong or the spec changed, stop and report it; the fix goes through the spec and `spec-test-writer`, never through editing the test to fit the code.
 
 ## Git workflow
 
@@ -32,6 +41,6 @@ One spec phase per branch (named as in the spec's Phases), small diffs, conventi
 
 ## Boundaries
 
-- ✅ Always: write or update tests, run lint + tests, explain non-obvious choices
+- ✅ Always: get tests from `spec-test-writer`, run lint + tests, explain non-obvious choices
 - ⚠️ Ask first: new dependencies (beyond the spec's list), DB migrations, auth changes, anything in deploy/
-- 🚫 Never: commit secrets or `.env`, commit `storage/`, edit applied migrations, disable or skip tests, build SQL from strings
+- 🚫 Never: write or edit tests as the implementing agent, commit secrets or `.env`, commit `storage/`, edit applied migrations, disable or skip tests, build SQL from strings
