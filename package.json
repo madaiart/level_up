@@ -13,7 +13,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test 'eslint-rules/*.test.js' && pnpm -r test",
-    "test:e2e": "pnpm --filter @knowledge-hub/api test:e2e"
+    "test:e2e": "pnpm --filter @knowledge-hub/api test:e2e",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build",
+    "dev": "pnpm run stack:up && pnpm --filter @knowledge-hub/web dev",
+    "dev:local": "pnpm run db:up && pnpm -r --parallel dev"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
