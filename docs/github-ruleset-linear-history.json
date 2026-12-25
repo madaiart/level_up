@@ -1,0 +1,13 @@
+{
+  "name": "Linear-history",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": []
+    }
+  },
+  "rules": [{ "type": "required_linear_history" }],
+  "bypass_actors": []
+}

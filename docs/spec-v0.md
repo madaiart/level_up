@@ -129,6 +129,14 @@ All `/files` routes are behind `SessionGuard`. SQL is parametrized only (`$1`, `
 ### Validation
 class-validator + class-transformer only (no Zod). DTO classes with decorators, validated by a global `ValidationPipe` (`whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`); DTOs live next to each module.
 
+### Shared contracts (`@knowledge-hub/utils`)
+- **Upload limits**: allowed extensions `.pdf`, `.txt`, `.md`, matched case-insensitively on the last extension (`REPORT.PDF` is allowed, `report.pdf.exe` is rejected). Max size 10 MB (`10485760` bytes); empty files are rejected. Only the extension is checked: `mime_type` is stored as sent by the client but not validated in v0.
+- **Rejection status**: checks run in order type → empty → size and the first failure wins. Wrong type → 400 (also when the file is too large as well), empty → 400, over 10 MB → 413.
+- **Helpers**: `isAllowedFileType(fileName)`, `isAllowedFileSize(sizeBytes)`, `checkUpload({ name, sizeBytes })` → `{ ok: true }` or `{ ok: false, status: 400 | 413 }`; constants `MAX_UPLOAD_BYTES`, `ALLOWED_EXTENSIONS`.
+- **Response DTOs**: JSON keys in camelCase, timestamps as ISO-8601 strings.
+  - `UserDto`: `id`, `name`, `email`, `nickname`, `createdAt`. Never the password or its hash.
+  - `DocumentDto`: `id`, `originalName`, `mimeType`, `sizeBytes`, `createdAt`. Never `reference` (the path on disk), `ownerId` or `shared`.
+
 ### Infrastructure
 Everything server-side runs **through Docker Compose**, from a single root `docker-compose.yml` (it covers more than the DB now, so it lives at the repo root, not in `apps/db`). No plain `docker run`. The web app runs locally with Vite (`pnpm --filter @knowledge-hub/web dev`) and proxies `/auth` and `/files` to `http://localhost:3000`, so the session cookie stays same-origin.
 
