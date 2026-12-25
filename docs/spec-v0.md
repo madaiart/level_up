@@ -6,7 +6,7 @@ v0 covers only accounts and file management (upload, list, delete); the chat com
 - I can sign up
 - I can log in
 - I can log out
-- I can upload a file (`.pdf`, `.txt`, `.md`, max 10 MB; anything else is rejected with 400/413)
+- I can upload a file (`.pdf`, `.txt`, `.md`, `.csv`, `.json`, `.xml`, max 10 MB; anything else is rejected with 400/413)
 - I can see a list of my files
 - I can delete one of my files (DB row and file on disk are both removed)
 - A user only sees their own files
@@ -130,7 +130,7 @@ All `/files` routes are behind `SessionGuard`. SQL is parametrized only (`$1`, `
 class-validator + class-transformer only (no Zod). DTO classes with decorators, validated by a global `ValidationPipe` (`whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`); DTOs live next to each module.
 
 ### Shared contracts (`@knowledge-hub/utils`)
-- **Upload limits**: allowed extensions `.pdf`, `.txt`, `.md`, matched case-insensitively on the last extension (`REPORT.PDF` is allowed, `report.pdf.exe` is rejected). Max size 10 MB (`10485760` bytes); empty files are rejected. Only the extension is checked: `mime_type` is stored as sent by the client but not validated in v0.
+- **Upload limits**: allowed extensions `.pdf`, `.txt`, `.md`, `.csv`, `.json`, `.xml`, matched case-insensitively on the last extension (`REPORT.PDF` is allowed, `report.pdf.exe` is rejected). Max size 10 MB (`10485760` bytes); empty files are rejected. Only the extension is checked: `mime_type` is stored as sent by the client but not validated in v0.
 - **Rejection status**: checks run in order type → empty → size and the first failure wins. Wrong type → 400 (also when the file is too large as well), empty → 400, over 10 MB → 413.
 - **Helpers**: `isAllowedFileType(fileName)`, `isAllowedFileSize(sizeBytes)`, `checkUpload({ name, sizeBytes })` → `{ ok: true }` or `{ ok: false, status: 400 | 413 }`; constants `MAX_UPLOAD_BYTES`, `ALLOWED_EXTENSIONS`.
 - **Response DTOs**: JSON keys in camelCase, timestamps as ISO-8601 strings.
