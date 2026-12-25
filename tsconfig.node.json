@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "isolatedModules": true,
+    "types": ["node", "jest"],
+    // Dev-time (typecheck, lint, tests) resolves workspace packages from source.
+    // Each tsconfig.build.json resets this, so builds use the packages' dist/.
+    "paths": {
+      "@knowledge-hub/utils": ["./apps/utils/src/index.ts"],
+      "@knowledge-hub/db": ["./apps/db/src/index.ts"]
+    }
+  }
+}

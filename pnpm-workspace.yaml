@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+
+saveExact: true
+
+# Dependencies whose install scripts may run. @parcel/watcher ships prebuilt
+# binaries; its script only compiles from source as a fallback, so we skip it.
+allowBuilds:
+  '@parcel/watcher': false
